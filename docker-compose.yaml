@@ -1,0 +1,38 @@
+version: '3.8'
+services:
+  db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: rootpassword
+      POSTGRES_DB: barbearia_db
+    ports:
+      - "5432:5432"
+
+  backend:
+    build: 
+      context: ./PI-5SM-BACK
+    ports:
+      - "8081:8081"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/barbearia_db
+      - SPRING_DATASOURCE_USERNAME=root
+      - SPRING_DATASOURCE_PASSWORD=rootpassword
+    depends_on:
+      - db
+
+  dashboard:
+    build:
+      context: ./PI-5SM-DASHBOARD
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+  frontend:
+    build:
+      context: ./PI-5SM-FRONT
+    ports:
+      - "8082:80"
+    depends_on:
+      - backend

@@ -1,0 +1,4 @@
+build/
+kotlin-js-store/
+.gradle/
+build.log
