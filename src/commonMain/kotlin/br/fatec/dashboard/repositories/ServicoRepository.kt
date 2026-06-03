@@ -7,6 +7,7 @@ import io.ktor.client.request.delete
 import io.ktor.client.request.get
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
+import io.ktor.client.statement.bodyAsText
 
 class ServicoRepository {
     private val client = KtorClient.httpClient
@@ -16,7 +17,15 @@ class ServicoRepository {
     }
 
     suspend fun getServicosHoje(): List<Servico> {
-        return client.get("/api/servicos/hoje").body()
+        val response = client.get("/api/servicos/hoje")
+        val bodyString = response.bodyAsText()
+        if (bodyString.trim().startsWith("{")) {
+            return emptyList()
+        }
+        return kotlinx.serialization.json.Json {
+            ignoreUnknownKeys = true
+            isLenient = true
+        }.decodeFromString<List<Servico>>(bodyString)
     }
 
     suspend fun createServico(servico: Servico): Servico {

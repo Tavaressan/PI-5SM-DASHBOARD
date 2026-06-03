@@ -2,3 +2,6 @@ build/
 kotlin-js-store/
 .gradle/
 build.log
+.kotlin/
+PI-5SM-DASHBOARD.js
+usr/

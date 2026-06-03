@@ -24,10 +24,14 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.Image
 import br.fatec.dashboard.ui.navigation.AppScreen
 import br.fatec.dashboard.ui.navigation.NavigationState
 import br.fatec.dashboard.ui.theme.UpBarberBorder
 import br.fatec.dashboard.ui.theme.UpBarberYellow
+import org.jetbrains.compose.resources.painterResource
+import pi_5sm_dashboard.generated.resources.Res
+import pi_5sm_dashboard.generated.resources.logo_upbarber
 
 @Composable
 fun Sidebar() {
@@ -50,7 +54,11 @@ fun Sidebar() {
                 .clip(CircleShape)
                 .background(UpBarberYellow)
             ) {
-                // Em um app real, colocaríamos a Image(painterResource) aqui
+                Image(
+                    painter = painterResource(Res.drawable.logo_upbarber),
+                    contentDescription = "Logo Up Barber",
+                    modifier = Modifier.fillMaxSize()
+                )
             }
             Spacer(modifier = Modifier.width(16.dp))
             Column {

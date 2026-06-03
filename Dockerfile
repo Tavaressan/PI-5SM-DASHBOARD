@@ -6,9 +6,9 @@ WORKDIR /app
 COPY build.gradle.kts settings.gradle.kts gradle.properties ./
 COPY kotlin-js-store/ kotlin-js-store/
 
-# 2. Resolver dependências (esta camada só é reconstruída quando build.gradle.kts muda)
+# 2. Resolver dependências e atualizar yarn lock (esta camada só é reconstruída quando build.gradle.kts muda)
 RUN --mount=type=cache,target=/home/gradle/.gradle \
-    gradle wasmJsBrowserDistribution --no-daemon 2>/dev/null || true
+    gradle kotlinUpgradeYarnLock --no-daemon 2>/dev/null || true
 
 # 3. Copiar código-fonte (muda com frequência, mas dependências já estão cacheadas)
 COPY src/ src/
