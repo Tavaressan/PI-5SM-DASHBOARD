@@ -28,6 +28,11 @@ import androidx.compose.foundation.Image
 import br.fatec.dashboard.ui.navigation.AppScreen
 import br.fatec.dashboard.ui.navigation.NavigationState
 import br.fatec.dashboard.ui.theme.UpBarberBorder
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import br.fatec.dashboard.ui.theme.UpBarberYellow
 import org.jetbrains.compose.resources.painterResource
 import pi_5sm_dashboard.generated.resources.Res
@@ -36,10 +41,11 @@ import pi_5sm_dashboard.generated.resources.logo_upbarber
 @Composable
 fun Sidebar() {
     val currentScreen by NavigationState.currentScreen.collectAsState()
+    var isCollapsed by remember { mutableStateOf(false) }
 
     Column(
         modifier = Modifier
-            .width(260.dp)
+            .width(if (isCollapsed) 80.dp else 260.dp)
             .fillMaxHeight()
             .background(Color(0xFF18181A)) // Dark zinc background from original HTML
             .padding(vertical = 24.dp)
@@ -52,7 +58,7 @@ fun Sidebar() {
             Box(modifier = Modifier
                 .size(48.dp)
                 .clip(CircleShape)
-                .background(UpBarberYellow)
+                .background(Color.Black)
             ) {
                 Image(
                     painter = painterResource(Res.drawable.logo_upbarber),
@@ -63,7 +69,6 @@ fun Sidebar() {
             Spacer(modifier = Modifier.width(16.dp))
             Column {
                 Text("UP BARBER", color = UpBarberYellow, fontWeight = FontWeight.Bold, fontSize = 20.sp)
-                Text("Master Barber Pro", color = Color.Gray, fontSize = 10.sp)
             }
         }
         

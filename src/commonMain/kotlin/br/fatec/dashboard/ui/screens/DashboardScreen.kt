@@ -64,8 +64,8 @@ fun DashboardScreen(viewModel: DashboardViewModel) {
                     
                     // Mock data para Bar Chart de dias da semana
                     val fakeWeekData = mapOf(
-                        "Seg" to 850.0, "Ter" to 1200.0, "Qua" to 1050.0, 
-                        "Qui" to 1500.0, "Sex" to 1850.0, "Sab" to (uiState.faturamentoDia.takeIf { it > 0 } ?: 2100.0)
+                        "Seg" to 850.0, "Ter" to 1100.0, "Qua" to 1050.0,
+                        "Qui" to 1100.0, "Sex" to 1050.0, "Sab" to 1050.0, "Dom" to 1000.0
                     )
                     KmpBarChart(data = fakeWeekData, modifier = Modifier.fillMaxSize())
                 }
